@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 25px;
+            width: 400px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #hostelform {
+            display: none;
+            margin-top: 20px;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        select {
+            padding: 8px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Super Admin Dashboard</h1>
+
+        <h2>This is <%= sendkarnevalaobj.username %>'s profile</h2>
+
+        <h3>Email: <%= sendkarnevalaobj.useremail %></h3>
+
+        <h3>Role: <%= sendkarnevalaobj.userrole %></h3>
+
+        <h3>Phone No: <%= sendkarnevalaobj.userphone %></h3>
+
+        <button onclick="showform()">Register Hostel</button>
+
+        <div id="hostelform">
+
+            <h2>Register Hostel</h2>
+
+            <form action="/registerhostel" method="POST">
+
+                <label>Hostel Name:</label>
+                <input type="text" name="hostelname" required>
+
+                <label>Hostel Email:</label>
+                <input type="email" name="hostelemail" required>
+
+                <label>Hostel Password:</label>
+                <input type="password" name="hostelpass" required>
+
+                <label>Hostel Address:</label>
+                <input type="text" name="hosteladdress" required>
+
+                <label>Total Rooms:</label>
+                <input type="number" name="totalrooms" required>
+
+                <label>Hostel Type:</label>
+                <select name="hosteltype" required>
+                    <option value="">Select Hostel Type</option>
+                    <option value="Boys">Boys</option>
+                    <option value="Girls">Girls</option>
+                </select>
+
+                <br><br>
+
+                <button type="submit">Submit Registration</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+        function showform() {
+
+            let form = document.getElementById("hostelform");
+
+            if (form.style.display == "none") {
+                form.style.display = "block";
+            } 
+            else {
+                form.style.display = "none";
+            }
+
+        }
+    </script>
+
+</body>
+</html>

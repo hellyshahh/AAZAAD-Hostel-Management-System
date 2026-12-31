@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rector Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 25px;
+            width: 400px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #studentform {
+            display: none;
+            margin-top: 20px;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Welcome to Rector Dashboard</h1>
+
+        <button onclick="showform()">Register Student</button>
+
+        <div id="studentform">
+
+            <h2>Register Student</h2>
+
+            <form action="/registerstudent" method="POST">
+
+                <label>Student Name:</label>
+                <input type="text" name="name" required>
+
+                <label>Student Email:</label>
+                <input type="email" name="email" required>
+
+                <label>Password:</label>
+                <input type="password" name="password" required>
+
+                <label>Phone Number:</label>
+                <input type="tel" name="phone" required>
+
+                <br><br>
+
+                <button type="submit">Register Student</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+        function showform() {
+            let form = document.getElementById("studentform");
+
+            if (form.style.display == "none") {
+                form.style.display = "block";
+            } else {
+                form.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

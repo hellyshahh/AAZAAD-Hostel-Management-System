@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Super Admin Login</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.login-container {
+    background-color: white;
+    width: 400px;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+.login-container h1 {
+    font-size: 24px;
+    color: #243b55;
+    margin-bottom: 25px;
+}
+.login-container h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+.login-container p {
+    color: #777;
+    margin-bottom: 25px;
+}
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+.input-group input:focus {
+    outline: none;
+    border-color: #243b55;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #243b55;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #16283d;
+}
+.register-link {
+    margin-top: 20px;
+    font-size: 14px;
+}
+.register-link a {
+    color: #243b55;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+</style>
+    
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>Hostel Management System</h1>
+
+        <h2>Super Admin Login</h2>
+
+        <p>Welcome back! Please login to continue.</p>
+
+        <form action="/login" method="POST">
+
+            <div class="input-group">
+
+                <label>Email Address</label>
+
+                <input type="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Choos a role:</label>
+
+                <select name="role" required>
+                    <option value="superadmin">Supar Admin</option>
+                    <option value="hostel">Hostel</option>
+                    <option value="rector">Rector</option>
+                    <option value="student">Student</option>
+                </select>
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="register-link">
+            Don't have an account?
+            <a href="/register">Register here</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

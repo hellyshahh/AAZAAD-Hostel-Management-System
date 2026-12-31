@@ -1,0 +1,61 @@
+[
+  {
+    "userId": 1,
+    "name": "Main Admin",
+    "email": "admin@gmail.com",
+    "passwordHash": "BCRYPT_HASH_HERE",
+    "phone": "9876543210",
+    "role": "superadmin",
+    "hostelId": null,
+    "status": "active"
+  },
+  {
+    "userId": 2,
+    "name": "Rector One",
+    "email": "rector@gmail.com",
+    "passwordHash": "BCRYPT_HASH_HERE",
+    "phone": "9876543211",
+    "role": "rector",
+    "hostelId": 101,
+    "status": "active"
+  },
+  {
+    "userId": 3,
+    "name": "Student One",
+    "email": "student@gmail.com",
+    "passwordHash": "BCRYPT_HASH_HERE",
+    "phone": "9876543212",
+    "role": "student",
+    "hostelId": 101,
+    "status": "active"
+  },
+  {
+    "userId": 4,
+    "name": "aarav",
+    "email": "aarav@gmail.com",
+    "passwordHash": "$2b$10$TXMwZ.U09vS6Ex7u4m4U0OPqwhYTYQrYoLwQRZBgd/FGTXNv.qvEG",
+    "phone": "1234567890",
+    "role": "superadmin",
+    "hostelId": null,
+    "status": "active"
+  },
+  {
+    "userId": 5,
+    "name": "Rajesh",
+    "email": "rajesh@gmail.com",
+    "passwordHash": "$2b$10$C8vWwUscv45bDL.QTiQiyubQUmJJ6r1UpyqBU6xAgM66Z1CotCJTG",
+    "phone": "1234567890",
+    "role": "rector",
+    "hostelId": 2,
+    "status": "active"
+  },
+  {
+    "userId": 6,
+    "name": "Aadi",
+    "email": "aadi@gmail.com",
+    "passwordHash": "$2b$10$zR1JmCryWWtuooMw2yx.OO.RhyRdA.Ui2IKjmphXWIjbnXNVhrYJy",
+    "phone": "1234567890",
+    "role": "student",
+    "status": "active"
+  }
+]

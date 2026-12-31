@@ -1,0 +1,20 @@
+[
+  {
+    "hostelid": 1,
+    "hostelname": "Teresa",
+    "hostelemail": "teresa@gmail.com",
+    "hostelpass": "$2b$10$0XNLYFiIxb9jmQEJb/7VTemxCm1Nc5LmQqrnFgrVZBHXPDmxBGEDG",
+    "hosteladdress": "OPP.PID Ground, Parul University",
+    "totalrooms": 50,
+    "hosteltype": "Girls"
+  },
+  {
+    "hostelid": 2,
+    "hostelname": "Tagore Bhavan ",
+    "hostelemail": "tagore@gmail.com",
+    "hostelpass": "$2b$10$7UWmH9eVCTlK0QtH4AKeaupu9xzRUD2Z9MMLt9eXCK6/caNbPdJVG",
+    "hosteladdress": "Parul University",
+    "totalrooms": "45",
+    "hosteltype": "Boys"
+  }
+]
