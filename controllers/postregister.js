@@ -2,21 +2,43 @@ const fs=require("fs")
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const userschema = require('../models/userschema')
+const hostelschema = require('../models/hostelschema')
 
 
-async function superadminregister(req,res) {
-    // let userarr = JSON.parse(fs.readFileSync('user.json','utf-8'))
-    // let existingUser = userarr.find(usr=>usr.email == req.body.email)
+// function superadminregister(req,res) {
+//     let userarr = JSON.parse(fs.readFileSync('user.json','utf-8'))
+//     let existingUser = userarr.find(usr=>usr.email == req.body.email)
 
-    // if(existingUser != undefined){
-    //     res.send("User already exists")
-    // }
-    // else{
-        let hash = bcrypt.hashSync(req.body.password,10)
-        console.log(hash)
+//     if(existingUser != undefined){
+//         res.send("User already exists")
+//     }
+//     else{
+//         let hash = bcrypt.hashSync(req.body.password,10)
+//         console.log(hash)
 
+        
+//         userarr.push({
+//             userId: userarr.length + 1,
+//             name: req.body.name,
+//             email: req.body.email,
+//             passwordHash: hash,
+//             phone: req.body.phone,
+//             role: "superadmin",
+//             hostelId: null,
+//             status: "active"
+//         })
 
-        let newuser = new userschema({
+//         fs.writeFileSync('user.json',JSON.stringify(userarr,null,2),'utf-8')
+
+//         res.redirect('/superadminlogin')
+
+//     }
+// }
+
+async function superadminregister(req,res){
+    let hash = bcrypt.hashSync(req.body.password,10)
+
+    let newuser = new userschema({
             name: req.body.name,
             email: req.body.email,
             passwordHash: hash,
@@ -25,52 +47,54 @@ async function superadminregister(req,res) {
             // hostelId: null,
             // status: "active"
         })
-
-        await newuser.save() // because this is asynchronus 
         
-        // userarr.push({
-        //     userId: userarr.length + 1,
-        //     name: req.body.name,
-        //     email: req.body.email,
-        //     passwordHash: hash,
-        //     phone: req.body.phone,
-        //     role: "superadmin",
-        //     hostelId: null,
-        //     status: "active"
-        // })
+    await newuser.save() // because this is asynchronus 
 
-        // fs.writeFileSync('user.json',JSON.stringify(userarr,null,2),'utf-8')
+    res.send('Congratulations! You are Registered')
 
-        // res.redirect('/superadminlogin')
-
-        res.send('Congratulations! You are Registered')
-    // }
 }
 
-function hostelregister(req,res){
-    let hostelarr = JSON.parse(fs.readFileSync('hostel.json','utf-8'))
-    let existingHostel = hostelarr.find(hstl=>hstl.hostelemail == req.body.hostelemail)
+// function hostelregister(req,res){
+//     let hostelarr = JSON.parse(fs.readFileSync('hostel.json','utf-8'))
+//     let existingHostel = hostelarr.find(hstl=>hstl.hostelemail == req.body.hostelemail)
 
-    if(existingHostel != undefined){
-        res.send("Hostel alredy exist")
-    }
-    else{
-        let hash = bcrypt.hashSync(req.body.hostelpass,10)
+//     if(existingHostel != undefined){
+//         res.send("Hostel alredy exist")
+//     }
+//     else{
+//         let hash = bcrypt.hashSync(req.body.hostelpass,10)
 
-        hostelarr.push({
-            hostelid: hostelarr.length + 1,
-            hostelname: req.body.hostelname,
-            hostelemail: req.body.hostelemail,
-            hostelpass: hash,
-            hosteladdress: req.body.hosteladdress,
-            totalrooms: req.body.totalrooms,
-            hosteltype: req.body.hosteltype
-        })
+//         hostelarr.push({
+//             hostelid: hostelarr.length + 1,
+//             hostelname: req.body.hostelname,
+//             hostelemail: req.body.hostelemail,
+//             hostelpass: hash,
+//             hosteladdress: req.body.hosteladdress,
+//             totalrooms: req.body.totalrooms,
+//             hosteltype: req.body.hosteltype
+//         })
 
-        fs.writeFileSync('hostel.json',JSON.stringify(hostelarr,null,2),'utf-8')
+//         fs.writeFileSync('hostel.json',JSON.stringify(hostelarr,null,2),'utf-8')
 
-        res.send("hostel registration done")
-    }
+//         res.send("hostel registration done")
+//     }
+// }
+
+async function hostelregister(req,res){
+    let hash = bcrypt.hashSync(req.body.hostelpass,10)
+
+    let newhostel = new hostelschema({
+        hostel_name : req.body.hostelname,
+        hostel_email : req.body.hostelemail,
+        hostel_pass : hash,
+        hostel_address : req.body.hosteladdress,
+        total_rooms : req.body.totalrooms,
+        hostel_type : req.body.hosteltype
+    })
+
+    await newhostel.save()
+
+    res.send("Congratulation! Hostel is registered")
 }
 
 function rectorregister(req,res) {
