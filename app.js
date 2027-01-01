@@ -6,6 +6,7 @@ const bcrypt = require('bcrypt');
 const authMiddleWare = require('./middleware/authmiddleware.js');
 const postlogin = require('./controllers/postlogin.js')
 const postregister = require('./controllers/postregister.js')
+const mongoose = require('mongoose')
 
 const chabi = "Hellooo"
 
@@ -86,6 +87,11 @@ server.get('/login',(req,res)=>{
 
 server.get('/register',(req,res)=>{
     res.render('register.ejs');
+})
+
+
+mongoose.connect('mongodb://localhost:27017/aazad_hms_db').then((err,data)=>{
+    console.log("database is connected your server successfully")
 })
 
 server.listen(5000,()=>{

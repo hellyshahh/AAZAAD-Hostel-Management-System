@@ -1,35 +1,50 @@
 const fs=require("fs")
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
-const { stringify } = require("querystring");
+const userschema = require('../models/userschema')
 
 
-function superadminregister(req,res) {
-    let userarr = JSON.parse(fs.readFileSync('user.json','utf-8'))
-    let existingUser = userarr.find(usr=>usr.email == req.body.email)
+async function superadminregister(req,res) {
+    // let userarr = JSON.parse(fs.readFileSync('user.json','utf-8'))
+    // let existingUser = userarr.find(usr=>usr.email == req.body.email)
 
-    if(existingUser != undefined){
-        res.send("User already exists")
-    }
-    else{
+    // if(existingUser != undefined){
+    //     res.send("User already exists")
+    // }
+    // else{
         let hash = bcrypt.hashSync(req.body.password,10)
         console.log(hash)
-        
-        userarr.push({
-            userId: userarr.length + 1,
+
+
+        let newuser = new userschema({
             name: req.body.name,
             email: req.body.email,
             passwordHash: hash,
             phone: req.body.phone,
             role: "superadmin",
-            hostelId: null,
-            status: "active"
+            // hostelId: null,
+            // status: "active"
         })
 
-        fs.writeFileSync('user.json',JSON.stringify(userarr,null,2),'utf-8')
+        await newuser.save() // because this is asynchronus 
+        
+        // userarr.push({
+        //     userId: userarr.length + 1,
+        //     name: req.body.name,
+        //     email: req.body.email,
+        //     passwordHash: hash,
+        //     phone: req.body.phone,
+        //     role: "superadmin",
+        //     hostelId: null,
+        //     status: "active"
+        // })
 
-        res.redirect('/superadminlogin')
-    }
+        // fs.writeFileSync('user.json',JSON.stringify(userarr,null,2),'utf-8')
+
+        // res.redirect('/superadminlogin')
+
+        res.send('Congratulations! You are Registered')
+    // }
 }
 
 function hostelregister(req,res){
