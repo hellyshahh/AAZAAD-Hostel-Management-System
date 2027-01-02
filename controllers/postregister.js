@@ -44,8 +44,6 @@ async function superadminregister(req,res){
             passwordHash: hash,
             phone: req.body.phone,
             role: "superadmin",
-            // hostelId: null,
-            // status: "active"
         })
         
     await newuser.save() // because this is asynchronus 
@@ -97,34 +95,51 @@ async function hostelregister(req,res){
     res.send("Congratulation! Hostel is registered")
 }
 
-function rectorregister(req,res) {
+// function rectorregister(req,res) {
 
-    let rectorarr = JSON.parse(fs.readFileSync('user.json','utf-8'))
-    let existingUser = rectorarr.find(usr=>usr.email == req.body.email)
+//     let rectorarr = JSON.parse(fs.readFileSync('user.json','utf-8'))
+//     let existingUser = rectorarr.find(usr=>usr.email == req.body.email)
 
-    if(existingUser != undefined){
-        res.send("User already exists")
-    }
-    else{
-        let hash = bcrypt.hashSync(req.body.password,10)
-        console.log(hash)
+//     if(existingUser != undefined){
+//         res.send("User already exists")
+//     }
+//     else{
+//         let hash = bcrypt.hashSync(req.body.password,10)
+//         console.log(hash)
         
-        rectorarr.push({
-            userId: rectorarr.length + 1,
+//         rectorarr.push({
+//             userId: rectorarr.length + 1,
+//             name: req.body.name,
+//             email: req.body.email,
+//             passwordHash: hash,
+//             phone: req.body.phone,
+//             role: "rector",
+//             hostelId: req.currentLoggedInUser.hostelId,
+//             status: "active"
+//         })
+
+//         fs.writeFileSync('user.json',JSON.stringify(rectorarr,null,2),'utf-8')
+
+//         // res.redirect('/superadminlogin')
+//         res.send("Rector registered successfully")
+//     }
+// }
+
+async function rectorregister(req,res){
+    let hash = bcrypt.hashSync(req.body.password,10)
+
+    let newuser = new userschema({
             name: req.body.name,
             email: req.body.email,
             passwordHash: hash,
             phone: req.body.phone,
-            role: "rector",
-            hostelId: req.currentLoggedInUser.hostelId,
-            status: "active"
+            role: "rector"
         })
+        
+    await newuser.save() // because this is asynchronus 
 
-        fs.writeFileSync('user.json',JSON.stringify(rectorarr,null,2),'utf-8')
+    res.redirect('/superadmin')
 
-        // res.redirect('/superadminlogin')
-        res.send("Rector registered successfully")
-    }
 }
 
 function studentregister(req,res) {

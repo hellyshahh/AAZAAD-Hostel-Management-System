@@ -18,6 +18,10 @@ let hostelschema = new mongoose.Schema({
     },
     hostel_type : {
         type : String
+    },
+    rector : {
+        type : mongoose.Types.ObjectId,
+        ref : 'User'
     }
 })
 

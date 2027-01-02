@@ -2,21 +2,25 @@ const fs=require("fs")
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt')
 
+const mongoose = require('mongoose')
+const userschema = require('../models/userschema')
+const hostelschema = require('../models/hostelschema')
+
 const chabi = "Hellooo"
 
 
-function postlogin (req, res){
+async function postlogin (req, res){
 
     if(req.body.role == "hostel"){
-        let hostelarr = JSON.parse(fs.readFileSync('hostel.json','utf-8'))
+        // let hostelarr = JSON.parse(fs.readFileSync('hostel.json','utf-8'))
 
-        let existingHostel = hostelarr.find(hstl=>hstl.hostelemail == req.body.email)
+        let existingHostel = await hostelschema.findOne({hostel_email : req.body.email})
 
         if(existingHostel != undefined){
-            let passwordcheck = bcrypt.compareSync(req.body.password,existingHostel.hostelpass)
+            let passwordcheck = bcrypt.compareSync(req.body.password,existingHostel.hostel_pass)
 
             if(passwordcheck){
-                let token = jwt.sign({'hostelemail':existingHostel.hostelemail,'role':"hostel"},chabi,{expiresIn:"1h"})
+                let token = jwt.sign({'hostel_email':existingHostel.hostel_email,'role':"hostel"},chabi,{expiresIn:"1h"})
 
                 res.cookie("jwttoken", token, {
                     maxAge: 3600000,
@@ -35,11 +39,12 @@ function postlogin (req, res){
     }
 
      else{
-        let userarr = JSON.parse(fs.readFileSync("user.json", "utf-8"));
+        // let userarr = JSON.parse(fs.readFileSync("user.json", "utf-8"));
 
-        let existingUser = userarr.find(usr => usr.email == req.body.email);
+        let existingUser = await userschema.findOne({email : req.body.email});
+        console.log(existingUser)
 
-        if (existingUser != undefined) {
+        if (existingUser) {
             
             let kyapasswordsahihai = bcrypt.compareSync(req.body.password,existingUser.passwordHash)
 

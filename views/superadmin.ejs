@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,7 +30,7 @@
             border-radius: 5px;
         }
 
-        #hostelform {
+        #rectorForm, #hostelForm {
             display: none;
             margin-top: 20px;
         }
@@ -46,10 +47,12 @@
         }
 
         select {
+            width: 100%;
             padding: 8px;
             margin-top: 5px;
         }
     </style>
+
 </head>
 
 <body>
@@ -58,19 +61,57 @@
 
         <h1>Super Admin Dashboard</h1>
 
-        <h2>This is <%= sendkarnevalaobj.username %>'s profile</h2>
+        <h2>Hello <%= sendkarnevalaobj.username %></h2>
 
         <h3>Email: <%= sendkarnevalaobj.useremail %></h3>
 
         <h3>Role: <%= sendkarnevalaobj.userrole %></h3>
 
-        <h3>Phone No: <%= sendkarnevalaobj.userphone %></h3>
+        <h3>Phone: <%= sendkarnevalaobj.userphone %></h3>
 
-        <button onclick="showform()">Register Hostel</button>
+        <hr>
 
-        <div id="hostelform">
+        <h2>Rector Management</h2>
 
-            <h2>Register Hostel</h2>
+        <button onclick="showRectorForm()">Register Rector</button>
+
+        <div id="rectorForm">
+
+            <h3>Register New Rector</h3>
+
+            <form action="/registerrector" method="POST">
+
+                <label>Full Name:</label>
+                <input type="text" name="name" required>
+
+                <label>Email:</label>
+                <input type="email" name="email" required>
+
+                <label>Phone:</label>
+                <input type="tel" name="contact" required>
+
+                <label>Password:</label>
+                <input type="password" name="password" required>
+
+                <input type="hidden" name="role" value="rector">
+
+                <br><br>
+
+                <button type="submit">Register Rector</button>
+
+            </form>
+
+        </div>
+
+        <hr>
+
+        <h2>Hostel Management</h2>
+
+        <button onclick="showHostelForm()">Register Hostel</button>
+
+        <div id="hostelForm">
+
+            <h3>Register New Hostel</h3>
 
             <form action="/registerhostel" method="POST">
 
@@ -90,15 +131,32 @@
                 <input type="number" name="totalrooms" required>
 
                 <label>Hostel Type:</label>
+
                 <select name="hosteltype" required>
                     <option value="">Select Hostel Type</option>
                     <option value="Boys">Boys</option>
                     <option value="Girls">Girls</option>
                 </select>
 
+                <label>Select Rector:</label>
+
+                <select name="rector" required>
+
+                    <option value="">Select Rector</option>
+
+                    <% rectorarr.forEach(function(rector) { %>
+
+                        <option value="<%= rector._id %>">
+                            <%= rector.name %>
+                        </option>
+
+                    <% }) %>
+
+                </select>
+
                 <br><br>
 
-                <button type="submit">Submit Registration</button>
+                <button type="submit">Register Hostel</button>
 
             </form>
 
@@ -107,18 +165,33 @@
     </div>
 
     <script>
-        function showform() {
 
-            let form = document.getElementById("hostelform");
+        function showRectorForm() {
+
+            let form = document.getElementById("rectorForm");
 
             if (form.style.display == "none") {
                 form.style.display = "block";
-            } 
+            }
             else {
                 form.style.display = "none";
             }
 
         }
+
+        function showHostelForm() {
+
+            let form = document.getElementById("hostelForm");
+
+            if (form.style.display == "none") {
+                form.style.display = "block";
+            }
+            else {
+                form.style.display = "none";
+            }
+
+        }
+
     </script>
 
 </body>

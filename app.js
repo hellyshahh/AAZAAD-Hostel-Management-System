@@ -8,6 +8,9 @@ const postlogin = require('./controllers/postlogin.js')
 const postregister = require('./controllers/postregister.js')
 const mongoose = require('mongoose')
 
+const userschema = require('./models/userschema')
+const hostelschema = require('./models/hostelschema')
+
 const chabi = "Hellooo"
 
 const server = express();
@@ -27,18 +30,15 @@ server.post('/register',postregister.superadminregister)
 
 server.post('/registerhostel',postregister.hostelregister)
 
-server.post('/registerrector',authMiddleWare,postregister.rectorregister)
+server.post('/registerrector',postregister.rectorregister)
 
-server.post('/registerstudent',authMiddleWare,postregister.studentregister)
+server.post('/registerstudent',postregister.studentregister)
 
 server.post('/login',postlogin);
 
-server.get('/superadmin',authMiddleWare,(req,res)=>{
+server.get('/superadmin',authMiddleWare,async(req,res)=>{
 
-    if (req.currentLoggedInRole != "superadmin") {
-        return res.status(403).send("Access Denied");
-    }
-
+    
     let user = req.currentLoggedInUser;
 
     // console.log("User received in admin:", req.currentLoggedInUser);
@@ -50,7 +50,10 @@ server.get('/superadmin',authMiddleWare,(req,res)=>{
         userphone: user.phone
     }
 
-    res.render('superadmin.ejs',{sendkarnevalaobj})
+    let rectorarr = await userschema.find({role: "rector"})
+    console.log(rectorarr)
+
+    res.render('superadmin.ejs',{sendkarnevalaobj,rectorarr})
 })
 
 server.get('/hosteladmin', authMiddleWare, (req, res) => {
@@ -87,6 +90,12 @@ server.get('/login',(req,res)=>{
 
 server.get('/register',(req,res)=>{
     res.render('register.ejs');
+})
+
+server.get('/home' , async (req,res)=>{
+    let alluser = await userschema.find()
+    console.log(alluser)
+    res.render('home.ejs',{alluser})
 })
 
 

@@ -1,10 +1,12 @@
 
 const fs = require('fs');
 const jwt = require('jsonwebtoken');
+const userschema = require('../models/userschema');
+const hostelschema = require('../models/hostelschema');
 
 const chabi = "Hellooo";
 
-function authMiddleware(req, res, next) {
+async function authMiddleware(req, res, next) {
 
     let token = req.cookies.jwttoken;
 
@@ -16,38 +18,43 @@ function authMiddleware(req, res, next) {
 
         let userdetails = jwt.verify(token, chabi);
 
-        let existingUser;
+        req.currentLoggedInRole = userdetails.role
 
         if (userdetails.role == "hostel") {
 
-            let hostelarr = JSON.parse(
-                fs.readFileSync('hostel.json', 'utf-8')
+            // let hostelarr = JSON.parse(
+            //     fs.readFileSync('hostel.json', 'utf-8')
+            // );
+
+            let hostel = await hostelschema.findOne(
+                {hostel_email : userdetails.hostel_email}
             );
 
-            existingUser = hostelarr.find(
-                hstl => hstl.hostelemail == userdetails.hostelemail
-            );
+            if(!hostel){
+                return res.send("Hostel not found")
+            }
 
+            req.currentLoggedInUser = hostel;
         }
 
         else {
 
-            let userarr = JSON.parse(
-                fs.readFileSync('user.json', 'utf-8')
+            // let userarr = JSON.parse(
+            //     fs.readFileSync('user.json', 'utf-8')
+            // );
+            // 
+            
+            let user = await userschema.findOne(
+                {email : userdetails.useremail}
             );
 
-            existingUser = userarr.find(
-                usr => usr.email == userdetails.useremail
-            );
+            if(!user){
+                return res.send("User not found");
+            }
+
+            req.currentLoggedInUser = user;
 
         }
-
-        if (existingUser == undefined) {
-            return res.status(401).send("User not found");
-        }
-
-        req.currentLoggedInUser = existingUser;
-        req.currentLoggedInRole = userdetails.role;
 
         next();
 
